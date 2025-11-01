@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="bootstrap/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .carousel-item img {
+            height: 60vh;
+            object-fit: cover;
+        }
+
+        .card img {
+            height: 250px;
+        }
+
+        body {
+            padding-top: 13px;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, #007bff, #00aaff);
+            padding-left: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: double;
+            padding-top: 10px;
+            margin: 10px;
+            font-weight: bold;
+        }
+        .list-group-item a{
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+        }
+
+
+        .bg-warning {
+            background: linear-gradient(to right, #007bff, #00aaff);
+        }
+
+        footer {
+            background: linear-gradient(to right, #0056b3, #007bff);
+        }
+    </style>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="fw-bold" href="login.html">DREAM FAMILIY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bstarget="#navbarSupportedContent" aria-controls="navbarSupportedContent" ariaexpanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item">
+                        <a href="#">BERANDA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="login.html">RESELLER</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="login.html">HUBUNGI KAMI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="login.html">BANTUAN</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+                <div class="icon mt-2">
+                    <h5>
+                        <i class="fas fa-cart-plus me-3"></i>
+                        <i class="fas fa-envelope me-3"></i>
+                        <i class="fas fa-bell me-3"></i>
+                    </h5>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Content -->
+    <div class="container-fluid mt-5">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-2 bg-light">
+                <ul class="list-group list-group-flush p-2 pt-4">
+                    <li class="list-group-item color-white">
+                        <a href="login.html"><i class="fas fa-list"></i> Kategori Produk</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Peralatan Elektronik</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Accesoris Elektronik</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Fashion Wanita</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Fashion Pria</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Otomotif</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="login.html"><i class="fas fa-angle-right"></i> Olahraga</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Carousel -->
+            <div class="carousel col-md-10">
+                <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://lipsum.app/id/24/1600x900?text=Slide+1" class="d-block w-100 imgfluid"
+                                alt="Slide 1">
+                        </div>
+                        <div class="carousel-item active">
+                            <img src="https://lipsum.app/id/24/1600x900?text=Slide+2" class="d-block w-100 imgfluid"
+                                alt="Slide 2">
+                        </div>
+                        <div class="carousel-item active">
+                            <img src="https://lipsum.app/id/24/1600x900?text=Slide+3" class="d-block w-100 imgfluid"
+                                alt="Slide 3">
+                        </div>
+
+                    </div>
+                    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-bsslide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-bsslide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Produk Terbaru Section -->
+            <h4 class="text-center fw-bold my-4" style="color: #007bff;">Produk Terbaru</h4>
+            <div class="row">
+                <!-- Produk 1 -->
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Smartphone Premium</h5>
+                            <p class="card-text">Smartphone flagship dengan kamera 108MP dan layar AMOLED 6.7 inch.</p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Laptop Gaming</h5>
+                            <p class="card-text">Laptop gaming dengan RTX 4060 dan processor Intel i7 generasi terbaru
+                            </p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Kopi Arabica Premium</h5>
+                            <p class="card-text">Kopi arabica pilihan dari dataran tinggi Gayo dengan cita rasa khas.
+                            </p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Sepatu Sneakers</h5>
+                            <p class="card-text">Sepatu sneakers trendy dengan desain sporty, nyaman dan anti slip.</p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Kemeja Batik Premium</h5>
+                            <p class="card-text">Kemeja batik tulis halus dengan motif modern, elegan dan warna dark.
+                            </p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1585515320310-259814833e62?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Blender Multifungsi</h5>
+                            <p class="card-text">Blender dengan 5 kecepatan dan pisau stainless steel yang tajam.</p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Smartwatch Fitness</h5>
+                            <p class="card-text">Smartwatch dengan monitor detak jantung dan GPS tracking.</p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+                            class="card-img-top img-fluid" alt="Product1">
+                        <div class="card-body bg-light">
+                            <h5 class="card-title">Tas Kulit Premium</h5>
+                            <p class="card-text">Tas kulit asli dengan desain minimalis dan kompartemen luas</p>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star text-success"></i>
+                            <i class="fas fa-star-half-alt text-success"></i>
+                            <i class="far fa-star text-success"></i><br>
+                            <a href="login.html" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bstarget="#produk1">Detail</a>
+                            <a href="login.html" class="btn btn-danger">Harga</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-dark text-white mt-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h4>LAYANAN PELANGGAN</h4>
+                            <p>Tim layanan pelanggan kami siap membantu Anda setiap hari.
+                                Hubungi kami untuk pertanyaan seputar produk, pesanan, atau bantuan lainnya. <br>
+                                🕐 Jam operasional: Senin – Sabtu, 08.00–20.00 WIB <br>
+                                📞 WhatsApp: +62 831-5234-7199</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4>TENTANG KAMI</h4>
+                            <p>Kami adalah toko terpercaya yang berkomitmen menghadirkan produk berkualitas dengan harga
+                                terbaik. Melayani dengan sepenuh hati untuk memberikan pengalaman belanja yang mudah,
+                                aman, dan menyenangkan bagi setiap pelanggan.
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4>MITRA KERJA SAMA</h4>
+                            <p>Kami terbuka untuk berbagai bentuk kerja sama dengan brand, supplier, maupun reseller.
+                                Bersama, mari membangun peluang bisnis yang saling menguntungkan dan berkelanjutan. <br>
+                                📩 Kirim proposal ke: partnership@namatoko.com
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4>HUBUNGI KAMI</h4>
+                            <p>Alamat: Jl. Gamon No.123 Batam Kota, Kota Batam, Indonesia <br>
+                                Email: dreamfamiliy@tokosaya.com <br>
+                                Telepon: (021) 1234 5678 <br>
+                                Ikuti kami di media sosial untuk update promo dan produk terbaru!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <div class="copyright text-center text-white font-weight-bold bg-warning p-2">
+                <span>© 2025 DREAM FAMILY.com<br>
+                    Didesain dengan ❤️ untuk memberikan pelayanan terbaik bagi Anda.</span>
+            </div>
+            <script src="bootstrap/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

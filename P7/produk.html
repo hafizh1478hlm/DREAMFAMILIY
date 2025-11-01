@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Produk</title>
+    <link href="bootstrap/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #007bff, #00c4ff);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, #007bff, #00c4ff);
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            padding-left: 10px;
+        }
+
+        .nav-item {
+            background-color: #007bff;
+            margin: 5px;
+            padding: 2px;
+            border-radius: 50px;
+            align-content: center;
+            z-index: 1000;
+        }
+
+        .nav-item:hover{
+             background: linear-gradient(to right, #007bff, #00c4ff);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-top: 90px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 30px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: white;
+            color: #007bff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #007bff;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-cart,
+        .btn-detail {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-cart:hover {
+            background: #0061c9;
+            transform: scale(1.05);
+        }
+
+        .btn-detail {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-detail:hover {
+            background: #e0e0e0;
+        }
+
+        .cart-badge {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            color: #007bff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+            z-index: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            background: #f5576c;
+            color: white;
+            border-radius: 50%;
+            padding: 5px 10px;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .filter-buttons {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="#">DREAM FAMILIY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" arialabel="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#"><i class="fas fa-bell"></i></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" arialabelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="Dashboard.html">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="pelanggan.html">Pelanggan</a></li>
+                            <li><a class="dropdown-item" href="bantuan.html">Bantuan</a></li>
+                            <li><a class="dropdown-item" href="hubungkami.html">Hubungi Kami</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#">Pengaturan</a></li>
+                            <li><a class="dropdown-item" href="layout.html">Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="cart-badge" onclick="showCart()">
+        <i class="fas fa-shopping-cart"></i> Keranjang
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="container">
+        <div class="page-title">
+            <h1><i class="fas fa-box"></i> Produk Kita</h1>
+            <p>Temukan produk terbaik untuk kebutuhan Anda</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">Semua</button>
+            <button class="filter-btn" data-category="elektronik">Elektronik</button>
+            <button class="filter-btn" data-category="fashion">Fashion</button>
+            <button class="filter-btn" data-category="makanan">Makanan</button>
+            <button class="filter-btn" data-category="rumah">Rumah Tangga</button>
+        </div>
+
+        <div class="row" id="productContainer"></div>
+    </div>
+
+    <script src="bootstrap/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Smartphone Premium",
+                category: "elektronik",
+                price: 5999000,
+                description: "Smartphone flagship dengan kamera 108MP dan layar AMOLED 6.7 inch",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+            },
+            {
+                id: 2,
+                name: "Laptop Gaming",
+                category: "elektronik",
+                price: 15999000,
+                description: "Laptop gaming dengan RTX 4060 dan processor Intel i7 generasi terbaru",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500"
+            },
+            {
+                id: 3,
+                name: "Kemeja Batik Premium",
+                category: "fashion",
+                price: 450000,
+                description: "Kemeja batik tulis halus dengan motif modern dan elegan",
+                image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500"
+            },
+            {
+                id: 4,
+                name: "Sepatu Sneakers",
+                category: "fashion",
+                price: 899000,
+                description: "Sepatu sneakers trendy dengan desain sporty dan nyaman",
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500"
+            },
+            {
+                id: 5,
+                name: "Kopi Arabica Premium",
+                category: "makanan",
+                price: 150000,
+                description: "Kopi arabica pilihan dari dataran tinggi Gayo dengan cita rasa khas",
+                image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500"
+            },
+            {
+                id: 6,
+                name: "Cokelat Belgium",
+                category: "makanan",
+                price: 250000,
+                description: "Cokelat premium dari Belgium dengan rasa yang lembut dan mewah",
+                image: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"
+            },
+            {
+                id: 7,
+                name: "Blender Multifungsi",
+                category: "rumah",
+                price: 750000,
+                description: "Blender dengan 5 kecepatan dan pisau stainless steel yang tajam",
+                image: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=500"
+            },
+            {
+                id: 8,
+                name: "Panci Stainless",
+                category: "rumah",
+                price: 1200000,
+                description: "Set panci stainless steel 5 pcs dengan tutup kaca dan pegangan anti panas",
+                image: "https://media.istockphoto.com/id/184883841/id/foto/stainless-steel-panci.webp?a=1&b=1&s=612x612&w=0&k=20&c=td-3aEV-yAC9ChD12eCzsgzzEG7_OWINpTHFF5a57WE="
+            },
+            {
+                id: 9,
+                name: "Smartwatch Fitness",
+                category: "elektronik",
+                price: 2500000,
+                description: "Smartwatch dengan monitor detak jantung dan GPS tracking",
+                image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"
+            },
+            {
+                id: 10,
+                name: "Tas Kulit Premium",
+                category: "fashion",
+                price: 1800000,
+                description: "Tas kulit asli dengan desain minimalis dan kompartemen luas",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500"
+            },
+            {
+                id: 11,
+                name: "Madu Murni Organik",
+                category: "makanan",
+                price: 180000,
+                description: "Madu murni 100% organik dari hutan tropis Indonesia",
+                image: "https://plus.unsplash.com/premium_photo-1663957861996-8093b48a22e6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bWFkdXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 12,
+                name: "Vacuum Cleaner Robot",
+                category: "rumah",
+                price: 3500000,
+                description: "Robot vacuum cleaner pintar dengan mapping otomatis dan pengisian daya sendiri",
+                image: "https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500"
+            },
+            {
+                id: 13,
+                name: "Monitor Gaming",
+                category: "elektronik",
+                price: 6500000,
+                description: "Monitor gaming ultrawide 34 inci lengkung (curved) untuk pengalaman imersif total dan multitasking yang luas.",
+                image: "https://images.unsplash.com/photo-1696710240292-05aad88b94b8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1032"
+            },
+            {
+                id: 14,
+                name: "Keyboard",
+                category: "elektronik",
+                price: 350000,
+                description: "Keyboard gaming mekanikal hot-swappable dengan switch taktil super responsif dan lampu RGB per-key",
+                image: "https://plus.unsplash.com/premium_photo-1664194583917-b0ba07c4ce2a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2V5Ym9hcmR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 15,
+                name: "Mouse Nirkabel",
+                category: "elektronik",
+                price: 300000,
+                description: "Mouse gaming wireless super ringan dengan sensor optik 20.000 DPI dan daya tahan baterai hingga 70 jam.",
+                image: "https://images.unsplash.com/photo-1618499893452-942141785a2a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fG1vdXNlJTIwZ2FtaW5nfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 16,
+                name: "Jaket Denim Klasik",
+                category: "fashion",
+                price: 1990000,
+                description: "Jaket denim klasik vintage dengan potongan regular fit, wajib dimiliki untuk penampilan timeless.",
+                image: "https://images.unsplash.com/photo-1537465978529-d23b17165b3b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8amFrZXQlMjBkZW5pbXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 17,
+                name: "Kalung Mutiara Klasik",
+                category: "fashion",
+                price: 25000000,
+                description: "Kalung mutiara air tawar asli dengan panjang princess, memberikan sentuhan klasik dan anggun",
+                image: "https://plus.unsplash.com/premium_photo-1681276169450-4504a2442173?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2FsdW5nJTIwYmVybGlhbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=900"
+            },
+            {
+                id: 18,
+                name: "Burger Ukuran Besar (Jumbo)",
+                category: "makanan",
+                price: 75000,
+                description: "Burger double patty dan keju leleh, dijamin kenyang dan memuaskan selera besar Anda.",
+                image: "https://plus.unsplash.com/premium_photo-1683619761492-639240d29bb5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YnVyZ2VyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500"
+            },
+            {
+                id: 19,
+                name: "Oven Microwave",
+                category: "rumah",
+                price: 2550000,
+                description: "Microwave combi dengan fitur grill dan convection, memungkinkan Anda memanaskan, mencairkan, sekaligus memanggang dengan cepat",
+                image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fG92ZW58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 20,
+                name: "Donat Kekinian",
+                category: "makanan",
+                price: 55000,
+                description: "Donat aneka warna dengan topping cokelat dan meses yang ceria, cocok untuk pesta dan camilan anak.",
+                image: "https://plus.unsplash.com/premium_photo-1677591560099-176391189f12?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZG9uYXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=700"
+            },
+            {
+                id: 21,
+                name: "Lampu Meja Kerja/Belajar",
+                category: "rumah",
+                price: 550000,
+                description: "Lampu meja ergonomis dengan tiga tingkat kecerahan dan leher fleksibel, ideal untuk mengurangi ketegangan mata saat membaca",
+                image: "https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGxhbXB1JTIwbWVqYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=700"
+            }
+        ];
+
+        let cart = [];
+
+        function formatRupiah(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        function renderProducts(category) {
+            category = category || 'all';
+            const container = document.getElementById('productContainer');
+
+            if (!container) {
+                console.error('Container not found');
+                return;
+            }
+
+            const filteredProducts = category === 'all'
+                ? products
+                : products.filter(function (p) { return p.category === category; });
+
+            let html = '';
+            for (let i = 0; i < filteredProducts.length; i++) {
+                const product = filteredProducts[i];
+                html += '<div class="col-lg-4 col-md-6 mb-4">';
+                html += '  <div class="product-card">';
+                html += '    <div class="product-image">';
+                html += '      <img src="' + product.image + '" alt="' + product.name + '">';
+                html += '    </div>';
+                html += '    <div class="product-body">';
+                html += '      <span class="product-category">' + product.category + '</span>';
+                html += '      <h3 class="product-title">' + product.name + '</h3>';
+                html += '      <p class="product-description">' + product.description + '</p>';
+                html += '      <div class="product-price">' + formatRupiah(product.price) + '</div>';
+                html += '      <div class="product-footer">';
+                html += '        <button class="btn-cart" onclick="addToCart(' + product.id + ')">';
+                html += '          <i class="fas fa-cart-plus"></i> Tambah';
+                html += '        </button>';
+                html += '        <button class="btn-detail" onclick="showDetail(' + product.id + ')">';
+                html += '          <i class="fas fa-info-circle"></i> Detail';
+                html += '        </button>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(function (p) { return p.id === productId; });
+            if (product) {
+                cart.push(product);
+                updateCartCount();
+                alert(product.name + ' berhasil ditambahkan ke keranjang!');
+            }
+        }
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cartCount');
+            if (countEl) {
+                countEl.textContent = cart.length;
+            }
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert('Keranjang Anda masih kosong!');
+                return;
+            }
+
+            let total = 0;
+            let cartItems = '';
+
+            for (let i = 0; i < cart.length; i++) {
+                total += cart[i].price;
+                cartItems += '- ' + cart[i].name + ': ' + formatRupiah(cart[i].price) + '\n';
+            }
+
+            alert('Isi Keranjang:\n\n' + cartItems + '\nTotal: ' + formatRupiah(total));
+        }
+
+        function showDetail(productId) {
+            const product = products.find(function (p) { return p.id === productId; });
+            if (product) {
+                alert('Detail Produk:\n\nNama: ' + product.name + '\nKategori: ' + product.category + '\nHarga: ' + formatRupiah(product.price) + '\n\nDeskripsi: ' + product.description);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            for (let i = 0; i < filterBtns.length; i++) {
+                filterBtns[i].addEventListener('click', function () {
+                    for (let j = 0; j < filterBtns.length; j++) {
+                        filterBtns[j].classList.remove('active');
+                    }
+                    this.classList.add('active');
+                    renderProducts(this.getAttribute('data-category'));
+                });
+            }
+
+            renderProducts('all');
+        });
+    </script>
+</body>
+
+</html>

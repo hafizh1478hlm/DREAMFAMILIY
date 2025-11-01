@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimoni Pelanggan</title>
+    <link href="bootstrap/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #007bff, #00c4ff);
+            min-height: 100vh;
+            
+        }
+
+        .navbar {
+            background: linear-gradient(to right, #007bff, #00c4ff);
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            top: 0;
+            padding-left: 10px;
+        }
+
+        .icon {
+            background-color: #007bff;
+            margin: 5px;
+            padding: 2px;
+            border-radius: 50px;
+            align-content: center;
+            z-index: 1000;
+        }
+
+        .icon:hover {
+            background: linear-gradient(to right, #007bff, #00c4ff);
+        }
+
+        .container {
+            padding-top: 90px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .section-title h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .customer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .customer-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #007bff;
+            margin-right: 20px;
+        }
+
+        .customer-info h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .customer-role {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-family: 'Nunito', sans-serif;
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: white;
+            color: #007bff;
+            transform: scale(1.05);
+        }
+
+        .add-testimonial-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .add-testimonial-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                gap: 20px;
+            }
+
+            .stat-card {
+                min-width: 150px;
+                padding: 20px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white" href="pelanggan.html">DREAM FAMILIY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" arialabel="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="icon">
+                        <a class="nav-link text-white" href="#"><i class="fas fa-bell"></i></a>
+                    </li>
+                    <li class="icon dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" arialabelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="Dashboard.html">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="produk.html">Produk</a></li>
+                            <li><a class="dropdown-item" href="bantuan.html">Bantuan</a></li>
+                            <li><a class="dropdown-item" href="hubungkami.html">Hubungi Kami</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#">Pengaturan</a></li>
+                            <li><a class="dropdown-item" href="layout.html">Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="section-title">
+            <h1><i class="fas fa-users"></i> Kata Pelanggan Kami</h1>
+            <p class="section-subtitle">Testimoni Anda membantu Toko kami berkebang kedepan nya </p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCustomers">2,847</div>
+                <div class="stat-label"><i class="fas fa-user-check"></i> Pelanggan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label"><i class="fas fa-star"></i> Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalReviews">1,523</div>
+                <div class="stat-label"><i class="fas fa-comments"></i> Ulasan</div>
+            </div>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-rating="all">Semua</button>
+            <button class="filter-tab" data-rating="5">5 Bintang</button>
+            <button class="filter-tab" data-rating="4">4 Bintang</button>
+            <button class="filter-tab" data-rating="1">1 Bintang</button>
+            <button class="filter-tab" data-rating="verified">Terverifikasi</button>
+        </div>
+
+        <div class="row" id="testimonialContainer"></div>
+    </div>
+
+    <button class="add-testimonial-btn" onclick="addTestimonial()">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <script src="bootstrap/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const testimonials = [
+            {
+                id: 1,
+                name: "Ruben Nababan",
+                role: "Pengusaha",
+                avatar: "https://i.pravatar.cc/150?img=12",
+                rating: 5,
+                text: "Pelayanan yang luar biasa! Produk sampai tepat waktu dan kualitasnya melebihi ekspektasi. Sangat puas dengan pengalaman berbelanja di sini. Akan order lagi!",
+                date: "15 Oktober 2025",
+                verified: true
+            },
+            {
+                id: 2,
+                name: "Latifa Intan Rosary",
+                role: "Ibu Rumah Tangga",
+                avatar: "https://i.pravatar.cc/150?img=5",
+                rating: 5,
+                text: "Kualitas produk sangat bagus dan harga terjangkau. Admin responsif dan ramah. Recommended banget untuk yang cari produk berkualitas dengan harga bersahabat!",
+                date: "12 Oktober 2025",
+                verified: true
+            },
+            {
+                id: 3,
+                name: "Cindo",
+                role: "Mahasiswa",
+                avatar: "https://i.pravatar.cc/150?img=32",
+                rating: 4,
+                text: "Produknya bagus, pengiriman cepat. Packaging rapi dan aman. Harga sedikit lebih mahal dari tempat lain tapi sebanding dengan kualitasnya. Overall satisfied!",
+                date: "10 Oktober 2025",
+                verified: false
+            },
+            {
+                id: 4,
+                name: "Azzahra",
+                role: "Karyawan Swasta",
+                avatar: "https://i.pravatar.cc/150?img=9",
+                rating: 5,
+                text: "Sudah langganan di sini sejak tahun lalu. Tidak pernah mengecewakan! Produk selalu fresh dan berkualitas. Customer service juga sangat membantu.",
+                date: "8 Oktober 2025",
+                verified: true
+            },
+            {
+                id: 5,
+                name: "Bagus",
+                role: "Freelancer",
+                avatar: "https://i.pravatar.cc/150?img=15",
+                rating: 5,
+                text: "Pengalaman berbelanja yang menyenangkan. Website mudah digunakan, proses checkout cepat, dan produk sesuai deskripsi. Top markotop!",
+                date: "5 Oktober 2025",
+                verified: true
+            },
+            {
+                id: 6,
+                name: "Lilik Wijaya",
+                role: "Hacker",
+                avatar: "https://i.pravatar.cc/150?img=20",
+                rating: 1,
+                text: "Saya tidak suka owner tokonya, Owner nya suka bully saya saat waktu masih di bangku kuliah dan menertawakan saya karena bercita-cita menjadi hacker, sekarang saya bener-benar menjadi hacker akan saya retas data-data pelanggan kamu",
+                date: "3 Oktober 2025",
+                verified: false
+            },
+            {
+                id: 7,
+                name: "Onat",
+                role: "Guru",
+                avatar: "https://i.pravatar.cc/150?img=47",
+                rating: 5,
+                text: "Sangat merekomendasikan! Produknya original, harga kompetitif, dan pelayanan ramah. Packaging juga sangat rapi dan profesional.",
+                date: "1 Oktober 2025",
+                verified: true
+            },
+            {
+                id: 8,
+                name: "Sarah",
+                role: "Designer",
+                avatar: "https://i.pravatar.cc/150?img=16",
+                rating: 5,
+                text: "Pelayanan customer service sangat responsif dan helpful. Produk datang dalam kondisi sempurna. Pasti akan recommend ke teman-teman!",
+                date: "28 September 2025",
+                verified: true
+            },
+            {
+                id: 9,
+                name: "Raffi Ahmad",
+                role: "Artis",
+                avatar: "https://i.pravatar.cc/150?img=51",
+                rating: 4,
+                text: "Produk sesuai ekspektasi dan kualitas bagus. Harga standar market. Yang paling saya suka adalah kemudahan dalam bertransaksi dan tracking orderan.",
+                date: "25 September 2025",
+                verified: false
+            }
+        ];
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < rating) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        function renderTestimonials(filter) {
+            filter = filter || 'all';
+            const container = document.getElementById('testimonialContainer');
+
+            let filtered = testimonials;
+
+            if (filter === 'verified') {
+                filtered = testimonials.filter(function (t) { return t.verified; });
+            } else if (filter !== 'all') {
+                filtered = testimonials.filter(function (t) { return t.rating === parseInt(filter); });
+            }
+
+            let html = '';
+            for (let i = 0; i < filtered.length; i++) {
+                const t = filtered[i];
+                html += '<div class="col-lg-4 col-md-6 mb-4">';
+                html += '  <div class="testimonial-card">';
+                html += '    <div class="customer-header">';
+                html += '      <img src="' + t.avatar + '" alt="' + t.name + '" class="customer-avatar">';
+                html += '      <div class="customer-info">';
+                html += '        <h4>' + t.name;
+                if (t.verified) {
+                    html += '<span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>';
+                }
+                html += '        </h4>';
+                html += '        <div class="customer-role">' + t.role + '</div>';
+                html += '      </div>';
+                html += '    </div>';
+                html += '    <div class="rating">' + renderStars(t.rating) + '</div>';
+                html += '    <p class="testimonial-text">"' + t.text + '"</p>';
+                html += '    <div class="testimonial-date"><i class="far fa-calendar"></i> ' + t.date + '</div>';
+                html += '  </div>';
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        function addTestimonial() {
+            alert('Terima kasih atas minat Anda!\n\nUntuk menambahkan testimoni, silakan:\n1. Login ke akun Anda\n2. Pilih produk yang sudah Anda beli\n3. Klik tombol "Tulis Ulasan"\n\nAtau hubungi customer service kami untuk bantuan lebih lanjut.');
+        }
+
+        function animateStats() {
+            const customers = document.getElementById('totalCustomers');
+            const reviews = document.getElementById('totalReviews');
+
+            let custCount = 0;
+            let revCount = 0;
+
+            const custInterval = setInterval(function () {
+                custCount += 47;
+                if (custCount >= 2847) {
+                    custCount = 2847;
+                    clearInterval(custInterval);
+                }
+                customers.textContent = custCount.toLocaleString('id-ID');
+            }, 20);
+
+            const revInterval = setInterval(function () {
+                revCount += 25;
+                if (revCount >= 1523) {
+                    revCount = 1523;
+                    clearInterval(revInterval);
+                }
+                reviews.textContent = revCount.toLocaleString('id-ID');
+            }, 20);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+
+            for (let i = 0; i < filterTabs.length; i++) {
+                filterTabs[i].addEventListener('click', function () {
+                    for (let j = 0; j < filterTabs.length; j++) {
+                        filterTabs[j].classList.remove('active');
+                    }
+                    this.classList.add('active');
+                    renderTestimonials(this.getAttribute('data-rating'));
+                });
+            }
+
+            renderTestimonials('all');
+            animateStats();
+        });
+    </script>
+</body>
+
+</html>
